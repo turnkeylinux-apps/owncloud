@@ -1,4 +1,7 @@
 #!/bin/bash -e
+# reconfigure: yes
+# reconfigure-title: ownCloud
+# reconfigure-description: Change the administrator password and site address.
 # set owncloud admin password and domain to serve
 
 . /etc/default/inithooks
