@@ -103,6 +103,10 @@ def main():
                 target.write(line)
     os.chmod(env_path, 0o600)
 
+    # Docker reads the env file only when the container starts. Recreate the
+    # service so the selected domain takes effect for web requests immediately.
+    subprocess.run(['systemctl', 'restart', 'owncloud.service'], check=True)
+
     for _ in range(150):
         try:
             with urllib.request.urlopen(
