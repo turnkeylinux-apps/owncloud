@@ -55,10 +55,21 @@ def main():
         if 'd' not in locals():
             d = Dialog('TurnKey GNU/Linux - First boot configuration')
 
+        default_domain = DEFAULT_DOMAIN
+        if os.path.exists('/etc/owncloud/configured'):
+            default_domain = None
+            with open('/etc/owncloud/owncloud.env', encoding='utf-8') as source:
+                for line in source:
+                    key, sep, value = line.rstrip('\n').partition('=')
+                    if key == 'OWNCLOUD_DOMAIN' and sep and value:
+                        default_domain = value
+                        break
+            if not default_domain:
+                raise RuntimeError('Configured ownCloud domain is missing from owncloud.env')
         domain = d.get_input(
             "ownCloud Domain",
             "Enter the domain to serve ownCloud.",
-            DEFAULT_DOMAIN)
+            default_domain)
 
     if domain == "DEFAULT":
         domain = DEFAULT_DOMAIN

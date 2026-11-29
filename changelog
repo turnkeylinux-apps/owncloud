@@ -1,6 +1,7 @@
 turnkey-owncloud-19.1 (1) turnkey; urgency=medium
 
   * Apply the configured domain to the running ownCloud service during setup.
+  * Preserve the current site address as the default when reconfiguring.
 
  -- TurnKey Linux <admin@turnkeylinux.org>  Sat, 28 Nov 2026 00:00:00 +0000
 
